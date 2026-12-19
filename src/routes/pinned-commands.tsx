@@ -15,6 +15,7 @@ import {
   isGroupPinned,
 } from "@/lib/pinned-store";
 import { ARREST_CATEGORIES } from "@/routes/arrest-procedure";
+import { GANG_CATEGORIES } from "@/components/dashboard/GangCommands";
 import { usePageSearchShortcut } from "@/hooks/use-page-search-shortcut";
 import { useCurrentUser } from "@/hooks/use-current-user";
 
@@ -153,6 +154,10 @@ const ALL_ORG_COMMANDS: Record<string, { orgName: string; categories: CommandCat
   arrest: {
     orgName: "Arrest Procedure",
     categories: ARREST_CATEGORIES as any,
+  },
+  gangs: {
+    orgName: "Gangs",
+    categories: GANG_CATEGORIES,
   },
 };
 

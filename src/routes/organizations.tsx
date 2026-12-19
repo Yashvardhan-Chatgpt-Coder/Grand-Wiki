@@ -2,6 +2,7 @@ import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { OrganizerLayout } from "@/components/dashboard/OrganizerLayout";
 import { SoftwareHeader } from "@/components/dashboard/SoftwareHeader";
 import { FIBCommands } from "@/components/dashboard/FIBCommands";
+import { GangCommands } from "@/components/dashboard/GangCommands";
 
 export const Route = createFileRoute("/organizations")({
   head: () => ({
@@ -17,7 +18,8 @@ const ORG_FULL_NAMES: Record<string, string> = {
   ng: "National Guard",
   government: "Government",
   ems: "Emergency Medical Services",
-  lifeinvader: "Lifeinvader"
+  lifeinvader: "Lifeinvader",
+  gangs: "Gangs"
 };
 
 const ORG_LOGOS: Record<string, string> = {
@@ -69,6 +71,7 @@ function OrganizationsPage() {
               }
             />
           )}
+          {orgKey === "gangs" && <GangCommands />}
         </main>
       </div>
     </OrganizerLayout>

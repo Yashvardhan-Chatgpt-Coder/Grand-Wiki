@@ -83,7 +83,8 @@ const mainNavConfig: NavItemConfig[] = [
       { title: "NG", search: { org: "ng" } },
       { title: "Government", search: { org: "government" } },
       { title: "EMS", search: { org: "ems" } },
-      { title: "Lifeinvader", search: { org: "lifeinvader" } }
+      { title: "Lifeinvader", search: { org: "lifeinvader" } },
+      { title: "Gangs", search: { org: "gangs" } }
     ]
   },
   { title: "Internal Affairs", url: "/internal-affairs", icon: ShieldCheck },
