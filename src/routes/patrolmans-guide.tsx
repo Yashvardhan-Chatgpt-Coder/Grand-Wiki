@@ -172,6 +172,7 @@ function PatrolmansGuidePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [selectedCodes, setSelectedCodes] = useState<Record<string, boolean>>({});
+  const [showSelectedOnly, setShowSelectedOnly] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   usePageSearchShortcut(searchInputRef);
@@ -354,21 +355,19 @@ function PatrolmansGuidePage() {
         : a.type === "traffic" || a.type === "parking"
     );
 
-    if (!searchQuery.trim()) return articles;
-
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.toLowerCase().trim();
     return articles
       .map((a) => ({
         ...a,
         entries: a.entries.filter(
-          (e) =>
-            e.code.toLowerCase().includes(q) ||
-            e.description.toLowerCase().includes(q) ||
-            (e.legalDescription || currentLegalDescriptions[e.code] || "").toLowerCase().includes(q)
+          (e) => (!showSelectedOnly || !!selectedCodes[e.code]) &&
+            (!q || e.code.toLowerCase().includes(q) ||
+              e.description.toLowerCase().includes(q) ||
+              (e.legalDescription || currentLegalDescriptions[e.code] || "").toLowerCase().includes(q))
         ),
       }))
       .filter((a) => a.entries.length > 0);
-  }, [activeTab, searchQuery, currentGuideData, currentLegalDescriptions]);
+  }, [activeTab, searchQuery, currentGuideData, currentLegalDescriptions, showSelectedOnly, selectedCodes]);
 
   const totalEntries = filteredData.reduce(
     (sum, a) => sum + a.entries.length,
@@ -447,6 +446,7 @@ function PatrolmansGuidePage() {
                 <div className="flex flex-col gap-4 flex-1">
                   <div className="flex items-center gap-4 flex-wrap">
                     {activeGuideSection === "codes" && (
+                      <div className="flex items-center gap-2">
                       <div className="flex items-center h-[36px] rounded-[6px] border border-[#e2e5ec] bg-[#f9fbfc] p-0.5 shrink-0 dark:border-[#222326] dark:bg-[#121213]">
                         <button
                           type="button"
@@ -472,6 +472,20 @@ function PatrolmansGuidePage() {
                         >
                           Traffic Code
                         </button>
+                      </div>
+                      <button
+                        type="button"
+                        aria-pressed={showSelectedOnly}
+                        onClick={() => setShowSelectedOnly((shown) => !shown)}
+                        className={cn(
+                          "h-[36px] rounded-[6px] border px-3 text-[13px] font-semibold transition-colors whitespace-nowrap",
+                          showSelectedOnly
+                            ? "border-[#2563eb] bg-[#2563eb] text-white dark:border-[#3b82f6] dark:bg-[#3b82f6] dark:text-white"
+                            : "border-[#e2e5ec] bg-white text-[#666666] hover:text-[#000000] dark:border-[#222326] dark:bg-[#121213] dark:text-[#888991] dark:hover:text-white"
+                        )}
+                      >
+                        Show Selected
+                      </button>
                       </div>
                     )}
 

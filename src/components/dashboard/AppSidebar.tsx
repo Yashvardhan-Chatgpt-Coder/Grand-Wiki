@@ -77,14 +77,29 @@ const mainNavConfig: NavItemConfig[] = [
     url: "/organizations",
     icon: Shield,
     subItems: [
-      { title: "LSPD", search: { org: "lspd" } },
-      { title: "FIB", search: { org: "fib" } },
-      { title: "SAHP", search: { org: "sahp" } },
-      { title: "NG", search: { org: "ng" } },
-      { title: "Government", search: { org: "government" } },
-      { title: "EMS", search: { org: "ems" } },
-      { title: "Lifeinvader", search: { org: "lifeinvader" } },
-      { title: "Gangs", search: { org: "gangs" } }
+      {
+        title: "EN #1",
+        subItems: [
+          { title: "LSPD", search: { org: "lspd", server: "en1" } }
+        ]
+      },
+      {
+        title: "EN #2",
+        subItems: [
+          { title: "LSPD", search: { org: "lspd", server: "en2" } },
+          { title: "FIB", search: { org: "fib", server: "en2" } },
+          { title: "SAHP", search: { org: "sahp", server: "en2" } },
+          { title: "NG", search: { org: "ng", server: "en2" } },
+          { title: "Government", search: { org: "government", server: "en2" } },
+          { title: "EMS", search: { org: "ems", server: "en2" } },
+          { title: "Lifeinvader", search: { org: "lifeinvader", server: "en2" } },
+          { title: "Gangs", search: { org: "gangs", server: "en2" } }
+        ]
+      },
+      {
+        title: "EN #3",
+        subItems: []
+      }
     ]
   },
   { title: "Internal Affairs", url: "/internal-affairs", icon: ShieldCheck },
@@ -228,6 +243,9 @@ export function AppSidebar() {
     const search = location.search as Record<string, string>;
     if (itemUrl === "/organizations" && key === "org") {
       return search.org || "lspd";
+    }
+    if (itemUrl === "/organizations" && key === "server") {
+      return search.server || "en2";
     }
     if (itemUrl === "/patrolmans-guide" && key === "server") {
       return search.server || "en2";
@@ -420,14 +438,15 @@ export function AppSidebar() {
                           const subActive = isSubItemActive(item, subItem);
 
                           if (subItem.subItems) {
-                            const subExpanded = expandedSubmenus[subItem.title] !== undefined
-                              ? expandedSubmenus[subItem.title]
+                            const submenuKey = `${item.title}:${subItem.title}`;
+                            const subExpanded = expandedSubmenus[submenuKey] !== undefined
+                              ? expandedSubmenus[submenuKey]
                               : subActive; // Default expand if any child is active
                             return (
                               <div key={subItem.title} className="space-y-0.5">
                                 <button
                                   type="button"
-                                  onClick={() => toggleSubmenuExpand(subItem.title)}
+                                  onClick={() => toggleSubmenuExpand(submenuKey)}
                                   className={cn(
                                     "flex h-7 w-full cursor-pointer items-center justify-between rounded-[4px] px-2 text-[12px] transition-all duration-200",
                                     subActive

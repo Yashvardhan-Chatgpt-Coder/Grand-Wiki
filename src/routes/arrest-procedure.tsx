@@ -70,6 +70,7 @@ function ArrestProcedurePage() {
               { text: "I am going to cuff you." },
               { text: "You are being under arrest for" },
               { text: `I am ${userName} from ${userOrg}.` },
+              { text: "Your charges are" },
             ],
           },
           {

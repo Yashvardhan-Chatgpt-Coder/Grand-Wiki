@@ -118,14 +118,15 @@ const SIDEBAR_SEARCH_DATA = [
     url: "/organizations",
     icon: "Shield",
     subItems: [
-      { title: "LSPD", search: { org: "lspd" } },
-      { title: "FIB", search: { org: "fib" } },
-      { title: "SAHP", search: { org: "sahp" } },
-      { title: "NG", search: { org: "ng" } },
-      { title: "Government", search: { org: "government" } },
-      { title: "EMS", search: { org: "ems" } },
-      { title: "Lifeinvader", search: { org: "lifeinvader" } },
-      { title: "Gangs", search: { org: "gangs" } }
+      { title: "EN #1 LSPD", search: { org: "lspd", server: "en1" } },
+      { title: "LSPD", search: { org: "lspd", server: "en2" } },
+      { title: "FIB", search: { org: "fib", server: "en2" } },
+      { title: "SAHP", search: { org: "sahp", server: "en2" } },
+      { title: "NG", search: { org: "ng", server: "en2" } },
+      { title: "Government", search: { org: "government", server: "en2" } },
+      { title: "EMS", search: { org: "ems", server: "en2" } },
+      { title: "Lifeinvader", search: { org: "lifeinvader", server: "en2" } },
+      { title: "Gangs", search: { org: "gangs", server: "en2" } }
     ]
   },
   {

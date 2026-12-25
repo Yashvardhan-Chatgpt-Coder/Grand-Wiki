@@ -205,6 +205,48 @@ const BASE_CATEGORIES: CommandCategory[] = [
   },
 ];
 
+const LSPD_CATEGORIES: CommandCategory[] = [
+  {
+    title: "Bodycam Guidelines",
+    groups: [
+      {
+        title: "Going On-Duty or Waking Up",
+        commands: [
+          { text: "/me takes out bodycam, turns it on and checks for the red light" },
+          { text: "/do The bodycam is recording, and is ballistic and waterproof" },
+        ],
+      },
+      {
+        title: "After a Situation",
+        commands: [
+          { text: "/me saves contents of bodycam, uploads to LSPD servers and continues recording" },
+          { text: "/do bodycam footage was saved, uploaded and bodycam is still recording" },
+        ],
+      },
+      {
+        title: "Going Off-Duty",
+        commands: [
+          { text: "/me saves the bodycam content and uploads the bodycam to LSPD servers and stops recording" },
+        ],
+      },
+      {
+        title: "During a Lawyer Request",
+        commands: [
+          { text: "/me saves contents of bodycam, uploads to LSPD servers and continues recording" },
+          { text: "/do bodycam footage was saved, uploaded and bodycam is still recording" },
+          { text: "/me displays bodycam footage through PDA" },
+        ],
+      },
+      {
+        title: "After a Code A or Uniform Change",
+        commands: [
+          { text: "/me refreshes bodycam" },
+        ],
+      },
+    ],
+  },
+];
+
 function formatForOrg(text: string, orgLabel: string) {
   return text.replace(/\bFIB\b/g, orgLabel);
 }
@@ -257,7 +299,7 @@ export function FIBCommands({ orgLabel = "FIB", orgKey = "fib" }: OrganizationCo
   const q = searchQuery.toLowerCase().trim();
 
   // Filter organization-specific sections
-  const categoriesToUse = BASE_CATEGORIES.filter((cat) => {
+  const categoriesToUse = (orgKey === "lspd" ? LSPD_CATEGORIES : BASE_CATEGORIES).filter((cat) => {
     // Filter FIB-only sections
     if (orgKey !== "fib") {
       if (cat.title === "Undercover Operations") return false;

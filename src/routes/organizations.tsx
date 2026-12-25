@@ -8,6 +8,10 @@ export const Route = createFileRoute("/organizations")({
   head: () => ({
     meta: [{ title: "Organizations | Grand Wiki" }],
   }),
+  validateSearch: (search: Record<string, unknown>): { org?: string; server?: string } => ({
+    org: typeof search.org === "string" ? search.org : undefined,
+    server: typeof search.server === "string" ? search.server : undefined,
+  }),
   component: OrganizationsPage,
 });
 
@@ -32,10 +36,18 @@ const ORG_LOGOS: Record<string, string> = {
   lifeinvader: "Lifeinvader.png"
 };
 
+const SERVER_LABELS: Record<string, string> = {
+  en1: "EN #1",
+  en2: "EN #2",
+  en3: "EN #3",
+};
+
 function OrganizationsPage() {
   const search = Route.useSearch();
-  const { org } = search as { org?: string };
+  const { org, server } = search;
   const orgKey = org?.toLowerCase() || "";
+  const serverKey = server?.toLowerCase() || "en2";
+  const serverLabel = SERVER_LABELS[serverKey];
 
   if (orgKey === "department") {
     return <Navigate to="/department-radio" replace />;
@@ -55,7 +67,14 @@ function OrganizationsPage() {
                 className="h-14 w-14 object-contain shrink-0"
               />
             )}
-            <h1 className="text-[30px] font-semibold text-[#000000]">{orgName}</h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-[30px] font-semibold text-[#000000]">{orgName}</h1>
+              {serverLabel && (
+                <span className="rounded-[6px] border border-[#e2e5ec] bg-[#f4f5f7] px-2.5 py-1 text-[12px] font-semibold text-[#4d5568]">
+                  {serverLabel}
+                </span>
+              )}
+            </div>
           </div>
         </header>
         <main className="relative min-h-0 flex-1 overflow-y-auto px-8 pb-8 pt-0">
